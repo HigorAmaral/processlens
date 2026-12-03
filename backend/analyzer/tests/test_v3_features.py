@@ -184,4 +184,4 @@ def test_swagger_docs_and_demo_seed():
     client.credentials(HTTP_AUTHORIZATION=f"Bearer {res_demo.data['access']}")
     res_list = client.get("/api/documents/")
     assert res_list.status_code == 200
-    assert len(res_list.data) == 2
+    assert len(res_list.data) == 3

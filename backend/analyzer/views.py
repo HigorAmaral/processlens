@@ -28,6 +28,7 @@ from .serializers import (
     RegisterSerializer,
     ShareToggleSerializer,
     UserSerializer,
+    normalize_maturity_scores,
 )
 from .services.ai_analyzer import analyze_process_text
 from .services.demo_seed import seed_demo_account
@@ -405,7 +406,7 @@ class ExportAnalysisView(APIView):
         if export_format == "pdf":
             pdf_bytes = build_analysis_pdf(analysis)
             response = HttpResponse(pdf_bytes, content_type="application/pdf")
-            filename = f"processlens-v{analysis.version_number}.pdf"
+            filename = f"fluxa-v{analysis.version_number}.pdf"
             response["Content-Disposition"] = f'attachment; filename="{filename}"'
             return response
 
@@ -428,7 +429,7 @@ class ExportAnalysisView(APIView):
                     ]
                 )
             response = HttpResponse(buffer.getvalue(), content_type="text/csv; charset=utf-8")
-            response["Content-Disposition"] = f'attachment; filename="processlens-5w2h-v{analysis.version_number}.csv"'
+            response["Content-Disposition"] = f'attachment; filename="fluxa-5w2h-v{analysis.version_number}.csv"'
             return response
 
         if export_format == "json":
@@ -516,8 +517,79 @@ class ActionItemUpdateView(generics.UpdateAPIView):
         instance = self.get_object()
         serializer = self.get_serializer(instance, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
-        serializer.save()
+        serializer.save(is_manually_edited=True)
         return Response(ActionItem5W2HSerializer(instance).data)
+
+
+class PublicResearchOverviewView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    @extend_schema(
+        tags=["Research"],
+        summary="Estatísticas públicas agregadas dos casos de pesquisa acadêmica (BSI / IFC)",
+        responses={200: OpenApiTypes.OBJECT},
+    )
+    def get(self, request):
+        docs_qs = ProcessDocument.objects.filter(is_research_case=True).prefetch_related(
+            "versions__bottlenecks"
+        )
+        analyses_qs = AnalysisVersion.objects.filter(document__is_research_case=True)
+        actions_qs = ActionItem5W2H.objects.filter(analysis__document__is_research_case=True)
+
+        agg = analyses_qs.aggregate(
+            avg_latency_ms=Avg("latency_ms"),
+            avg_estimated_cost_usd=Avg("estimated_cost_usd"),
+        )
+
+        pemm_keys = ("design", "performers", "owner", "infrastructure", "metrics")
+        pemm_totals = {k: 0 for k in pemm_keys}
+        analyses_list = list(analyses_qs)
+        if analyses_list:
+            for a in analyses_list:
+                norm = normalize_maturity_scores(a.maturity_scores)
+                for k in pemm_keys:
+                    pemm_totals[k] += norm[k]
+            avg_pemm = {k: round(pemm_totals[k] / len(analyses_list), 1) for k in pemm_keys}
+        else:
+            avg_pemm = {k: 0.0 for k in pemm_keys}
+
+        total_actions = actions_qs.count()
+        unmodified_actions = actions_qs.filter(is_manually_edited=False).count()
+        acceptance_rate = (
+            round((unmodified_actions / total_actions) * 100, 1) if total_actions > 0 else 0.0
+        )
+
+        public_cases = []
+        for doc in docs_qs:
+            latest_public = (
+                doc.versions.filter(is_public=True, share_token__isnull=False)
+                .order_by("-version_number")
+                .first()
+            )
+            if latest_public:
+                public_cases.append(
+                    {
+                        "document_id": str(doc.id),
+                        "title": doc.title,
+                        "research_phase": doc.research_phase,
+                        "overall_risk_score": latest_public.overall_risk_score,
+                        "bottlenecks_count": latest_public.bottlenecks.count(),
+                        "share_token": str(latest_public.share_token),
+                    }
+                )
+
+        return Response(
+            {
+                "total_cases": docs_qs.count(),
+                "total_analyses": len(analyses_list),
+                "avg_pemm_scores": avg_pemm,
+                "ai_human_acceptance_rate_pct": acceptance_rate,
+                "total_action_items": total_actions,
+                "avg_latency_ms": round(agg["avg_latency_ms"] or 0, 1),
+                "avg_estimated_cost_usd": float(agg["avg_estimated_cost_usd"] or 0),
+                "cases": public_cases,
+            }
+        )
 
 
 class AnalyticsOverviewView(APIView):

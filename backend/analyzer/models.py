@@ -5,6 +5,12 @@ from django.db import models
 
 
 class ProcessDocument(models.Model):
+    class ResearchPhase(models.TextChoices):
+        ENTRADA = "ENTRADA", "Entrada"
+        ROTINA = "ROTINA", "Rotina Acadêmica"
+        PEDIDOS_ESPECIAIS = "PEDIDOS_ESPECIAIS", "Pedidos Especiais"
+        CONCLUSAO = "CONCLUSAO", "Conclusão"
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -15,6 +21,13 @@ class ProcessDocument(models.Model):
     process_type = models.CharField(max_length=120, default="Operacional")
     raw_text = models.TextField()
     source_filename = models.CharField(max_length=255, blank=True, default="")
+    is_research_case = models.BooleanField(default=False)
+    research_phase = models.CharField(
+        max_length=32,
+        choices=ResearchPhase.choices,
+        blank=True,
+        default="",
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -129,6 +142,7 @@ class ActionItem5W2H(models.Model):
         choices=Priority.choices,
         default=Priority.MEDIA,
     )
+    is_manually_edited = models.BooleanField(default=False)
 
     class Meta:
         ordering = ["id"]

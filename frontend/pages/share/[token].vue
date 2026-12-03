@@ -2,14 +2,19 @@
   <div class="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8">
     <div class="max-w-6xl mx-auto space-y-6">
       <!-- Selo público -->
-      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl text-xs">
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded bg-brand-500 font-bold">ProcessLens</span>
-          <span>Visualização pública gerada pelo ProcessLens (somente leitura)</span>
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-[#0F172A] text-white px-5 py-3 rounded-xl text-xs">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2 py-0.5 rounded bg-[#047857] font-display font-bold">Fluxa</span>
+          <span>Visualização pública gerada pela Fluxa (somente leitura)</span>
         </div>
-        <NuxtLink to="/login" class="underline text-slate-200 hover:text-white">
-          Acessar plataforma →
-        </NuxtLink>
+        <div class="flex items-center gap-4">
+          <NuxtLink to="/pesquisa" class="underline text-emerald-300 hover:text-white">
+            Estudo BSI • IFC
+          </NuxtLink>
+          <NuxtLink to="/login" class="underline text-slate-200 hover:text-white">
+            Acessar plataforma →
+          </NuxtLink>
+        </div>
       </div>
 
       <div v-if="loading" class="py-20 text-center text-sm text-slate-500">

@@ -14,6 +14,7 @@ from .views import (
     ProcessDocumentListCreateView,
     ProcessDocumentUploadView,
     PublicAnalysisDetailView,
+    PublicResearchOverviewView,
     RegisterView,
     ShareAnalysisView,
 )
@@ -38,6 +39,11 @@ urlpatterns = [
         "public/analyses/<uuid:share_token>/",
         PublicAnalysisDetailView.as_view(),
         name="public-analysis-detail",
+    ),
+    path(
+        "public/research/overview/",
+        PublicResearchOverviewView.as_view(),
+        name="public-research-overview",
     ),
     # Action Items 5W2H
     path("action-items/<uuid:pk>/", ActionItemUpdateView.as_view(), name="action-item-update"),

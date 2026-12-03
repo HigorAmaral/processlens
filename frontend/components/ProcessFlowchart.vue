@@ -1,38 +1,38 @@
 <template>
-  <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+  <div class="fluxa-card overflow-hidden">
     <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-      <span class="text-xs font-semibold uppercase tracking-wide text-slate-600">
+      <span class="text-xs font-semibold uppercase tracking-wide text-[#475569]">
         {{ label || "Diagrama do Processo" }}
       </span>
       <div class="flex items-center gap-1.5">
         <button
           type="button"
           @click="zoom = Math.max(0.5, Number((zoom - 0.15).toFixed(2)))"
-          class="px-2 py-1 rounded border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:bg-slate-100"
-          title="Diminuir zoom"
+          aria-label="Diminuir zoom do fluxograma"
+          class="px-2 py-1 rounded border border-slate-200 bg-white text-xs font-mono font-medium text-[#475569] hover:text-[#0F172A] hover:bg-slate-100"
         >
           -
         </button>
-        <span class="text-xs text-slate-500 w-11 text-center">{{ Math.round(zoom * 100) }}%</span>
+        <span class="font-mono text-xs text-[#64748B] w-11 text-center">{{ Math.round(zoom * 100) }}%</span>
         <button
           type="button"
           @click="zoom = Math.min(2.0, Number((zoom + 0.15).toFixed(2)))"
-          class="px-2 py-1 rounded border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:bg-slate-100"
-          title="Aumentar zoom"
+          aria-label="Aumentar zoom do fluxograma"
+          class="px-2 py-1 rounded border border-slate-200 bg-white text-xs font-mono font-medium text-[#475569] hover:text-[#0F172A] hover:bg-slate-100"
         >
           +
         </button>
         <button
           type="button"
           @click="zoom = 1"
-          class="px-2.5 py-1 rounded border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:bg-slate-100"
+          class="px-2.5 py-1 rounded border border-slate-200 bg-white text-xs font-medium text-[#475569] hover:text-[#0F172A] hover:bg-slate-100"
         >
           Reset
         </button>
         <button
           type="button"
           @click="copyCode"
-          class="px-2.5 py-1 rounded border border-brand-200 bg-brand-50 text-xs font-medium text-brand-700 hover:bg-brand-100"
+          class="px-2.5 py-1 rounded border border-[#A7F3D0] bg-[#ECFDF5] text-xs font-medium text-[#047857] hover:bg-[#D1FAE5]"
         >
           {{ copied ? "Copiado!" : "Copiar código Mermaid" }}
         </button>

@@ -2,15 +2,15 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h1 class="text-2xl font-bold text-slate-900">Documentos de Processos</h1>
-        <p class="text-sm text-slate-500">
-          Envie PDFs, DOCX, TXT ou cole descrições para diagnosticar gargalos, maturidade e gerar planos 5W2H.
+        <h1 class="text-2xl font-bold text-[#0F172A]">Documentos de Processos</h1>
+        <p class="text-sm text-[#475569]">
+          Envie PDFs, DOCX, TXT ou cole descrições para diagnosticar gargalos, maturidade PEMM e gerar planos 5W2H.
         </p>
       </div>
       <button
         type="button"
         @click="modalOpen = true"
-        class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-colors"
+        class="px-4 py-2.5 rounded-xl bg-[#047857] hover:bg-[#065F46] text-white text-sm font-semibold shadow-subtle transition-colors"
       >
         + Novo Documento
       </button>
@@ -55,17 +55,17 @@
               Risco {{ doc.latest_risk_score }}/100
             </span>
           </div>
-          <h2 class="text-base font-bold text-slate-900 group-hover:text-brand-700 transition-colors">
+          <h2 class="text-base font-bold text-[#0F172A] group-hover:text-[#047857] transition-colors">
             {{ doc.title }}
           </h2>
-          <p v-if="doc.source_filename" class="text-xs text-slate-500 truncate">
-            Arquivo: {{ doc.source_filename }}
+          <p v-if="doc.source_filename" class="font-mono text-xs text-[#64748B] truncate">
+            {{ doc.source_filename }}
           </p>
         </div>
 
-        <div class="flex items-center justify-between text-xs text-slate-500 pt-3 border-t border-slate-100">
-          <span>{{ doc.versions_count }} versão(ões)</span>
-          <span class="font-semibold text-brand-600 group-hover:underline">Abrir Workspace →</span>
+        <div class="flex items-center justify-between text-xs text-[#64748B] pt-3 border-t border-slate-100">
+          <span class="font-mono">{{ doc.versions_count }} versão(ões)</span>
+          <span class="font-semibold text-[#047857] group-hover:underline">Abrir Workspace →</span>
         </div>
       </NuxtLink>
     </div>

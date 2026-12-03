@@ -109,7 +109,7 @@
           <button
             type="submit"
             :disabled="submitting"
-            class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 disabled:opacity-50"
+            class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#047857] hover:bg-[#065F46] disabled:opacity-50"
           >
             {{ submitting ? "Salvando..." : "Criar Documento" }}
           </button>

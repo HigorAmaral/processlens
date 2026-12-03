@@ -14,42 +14,42 @@
     <template v-else-if="overview">
       <!-- KPI Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <div class="bg-white border border-slate-200 rounded-xl p-5">
-          <div class="text-xs font-semibold text-slate-500 uppercase">Total de Análises</div>
-          <div class="text-2xl font-bold text-slate-900 mt-1">{{ overview.total_analyses }}</div>
-          <div class="text-xs text-slate-500 mt-1">{{ overview.total_documents }} documento(s)</div>
+        <div class="fluxa-card p-5">
+          <div class="text-xs font-semibold text-[#64748B] uppercase">Total de Análises</div>
+          <div class="font-mono text-2xl font-bold text-[#0F172A] mt-1">{{ overview.total_analyses }}</div>
+          <div class="text-xs text-[#64748B] mt-1">{{ overview.total_documents }} documento(s)</div>
         </div>
 
-        <div class="bg-white border border-slate-200 rounded-xl p-5">
-          <div class="text-xs font-semibold text-slate-500 uppercase">Latência Média</div>
-          <div class="text-2xl font-bold text-slate-900 mt-1">{{ overview.avg_latency_ms }} ms</div>
-          <div class="text-xs text-slate-500 mt-1">Risco médio: {{ overview.avg_risk_score }}/100</div>
+        <div class="fluxa-card p-5">
+          <div class="text-xs font-semibold text-[#64748B] uppercase">Latência Média</div>
+          <div class="font-mono text-2xl font-bold text-[#0F172A] mt-1">{{ overview.avg_latency_ms }} ms</div>
+          <div class="text-xs text-[#64748B] mt-1">Risco médio: {{ overview.avg_risk_score }}/100</div>
         </div>
 
-        <div class="bg-white border border-slate-200 rounded-xl p-5">
-          <div class="text-xs font-semibold text-slate-500 uppercase">Tokens Consumidos</div>
-          <div class="text-2xl font-bold text-slate-900 mt-1">
+        <div class="fluxa-card p-5">
+          <div class="text-xs font-semibold text-[#64748B] uppercase">Tokens Consumidos</div>
+          <div class="font-mono text-2xl font-bold text-[#0F172A] mt-1">
             {{ (overview.total_input_tokens + overview.total_output_tokens).toLocaleString("pt-BR") }}
           </div>
-          <div class="text-xs text-slate-500 mt-1">
+          <div class="font-mono text-[11px] text-[#64748B] mt-1">
             {{ overview.total_input_tokens }} in / {{ overview.total_output_tokens }} out
           </div>
         </div>
 
-        <div class="bg-white border border-slate-200 rounded-xl p-5">
-          <div class="text-xs font-semibold text-slate-500 uppercase">Custo Estimado</div>
-          <div class="text-2xl font-bold text-slate-900 mt-1">
+        <div class="fluxa-card p-5">
+          <div class="text-xs font-semibold text-[#64748B] uppercase">Custo Estimado</div>
+          <div class="font-mono text-2xl font-bold text-[#0F172A] mt-1">
             US$ {{ overview.total_estimated_cost_usd.toFixed(4) }}
           </div>
-          <div class="text-xs text-slate-500 mt-1">Baseado nos tokens reais</div>
+          <div class="text-xs text-[#64748B] mt-1">Baseado nos tokens reais</div>
         </div>
 
-        <div class="bg-white border border-slate-200 rounded-xl p-5">
-          <div class="text-xs font-semibold text-slate-500 uppercase">Ações 5W2H Concluídas</div>
-          <div class="text-2xl font-bold text-emerald-600 mt-1">
+        <div class="fluxa-card p-5">
+          <div class="text-xs font-semibold text-[#64748B] uppercase">Ações 5W2H Concluídas</div>
+          <div class="font-mono text-2xl font-bold text-[#059669] mt-1">
             {{ overview.action_items_summary.completion_rate_pct }}%
           </div>
-          <div class="text-xs text-slate-500 mt-1">
+          <div class="text-xs text-[#64748B] mt-1">
             {{ overview.action_items_summary.by_status.CONCLUIDO }} de {{ overview.action_items_summary.total }} ações
           </div>
         </div>

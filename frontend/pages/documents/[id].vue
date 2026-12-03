@@ -51,7 +51,7 @@
               v-if="activeVersion"
               type="button"
               @click="shareOpen = true"
-              class="px-3.5 py-2 rounded-lg border border-brand-200 bg-brand-50 hover:bg-brand-100 text-sm font-semibold text-brand-700"
+              class="px-3.5 py-2 rounded-lg border border-[#A7F3D0] bg-[#ECFDF5] hover:bg-[#D1FAE5] text-sm font-semibold text-[#047857]"
             >
               Compartilhar
             </button>
@@ -60,7 +60,7 @@
               type="button"
               :disabled="analyzing"
               @click="runAnalysis"
-              class="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm disabled:opacity-50"
+              class="px-4 py-2 rounded-lg bg-[#047857] hover:bg-[#065F46] text-white text-sm font-semibold shadow-subtle disabled:opacity-50"
             >
               {{ analyzing ? "Analisando com IA..." : "Nova Análise IA" }}
             </button>
@@ -84,23 +84,23 @@
         <!-- Barra discreta de Telemetria de IA -->
         <div
           v-if="activeVersion"
-          class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 pt-3 border-t border-slate-100"
+          class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#64748B] pt-3 border-t border-slate-100"
         >
-          <span>Modelo: <strong class="text-slate-700">{{ activeVersion.model_used }}</strong></span>
+          <span>Modelo: <strong class="font-mono text-[#0F172A]">{{ activeVersion.model_used }}</strong></span>
           <span>•</span>
-          <span>Latência: <strong class="text-slate-700">{{ activeVersion.latency_ms ?? 0 }} ms</strong></span>
+          <span>Latência: <strong class="font-mono text-[#0F172A]">{{ activeVersion.latency_ms ?? 0 }} ms</strong></span>
           <span>•</span>
           <span>
             Tokens:
-            <strong class="text-slate-700">
+            <strong class="font-mono text-[#0F172A]">
               {{ (activeVersion.input_tokens ?? 0) + (activeVersion.output_tokens ?? 0) }}
             </strong>
-            ({{ activeVersion.input_tokens ?? 0 }} in / {{ activeVersion.output_tokens ?? 0 }} out)
+            <span class="font-mono">({{ activeVersion.input_tokens ?? 0 }} in / {{ activeVersion.output_tokens ?? 0 }} out)</span>
           </span>
           <span>•</span>
           <span>
             Custo estimado:
-            <strong class="text-slate-700">US$ {{ Number(activeVersion.estimated_cost_usd || 0).toFixed(6) }}</strong>
+            <strong class="font-mono text-[#0F172A]">US$ {{ Number(activeVersion.estimated_cost_usd || 0).toFixed(6) }}</strong>
           </span>
         </div>
       </div>
@@ -225,9 +225,9 @@
         </div>
 
         <!-- Aba 3: Plano 5W2H -->
-        <div v-else-if="activeTab === '5w2h'" class="bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-slate-200 text-xs">
+        <div v-else-if="activeTab === '5w2h'" class="fluxa-card overflow-hidden">
+          <div class="overflow-x-auto max-h-[560px]">
+            <table class="fluxa-table min-w-full divide-y divide-slate-200 text-xs">
               <thead class="bg-slate-50 text-slate-600 uppercase">
                 <tr>
                   <th class="px-4 py-3 text-left font-semibold">O quê (What)</th>
@@ -361,7 +361,7 @@ async function handleExportPdf() {
   if (!activeVersion.value) return;
   await downloadPdf(
     activeVersion.value.id,
-    `processlens-v${activeVersion.value.version_number}.pdf`
+    `fluxa-v${activeVersion.value.version_number}.pdf`
   );
 }
 

@@ -21,11 +21,11 @@ def _fake_gemini_response():
         "mermaid_diagram": "```mermaid\nflowchart TD\n  A[Inicio] --> B[Aprovacao Manual]\n```",
         "mermaid_to_be_diagram": "```mermaid\nflowchart TD\n  A[Inicio] --> B[Aprovacao Automatica]\n```",
         "maturity_scores": {
-            "clarity": 60,
-            "efficiency": 45,
-            "standardization": 50,
-            "metrics": 35,
-            "automation": 30,
+            "design": 60,
+            "performers": 45,
+            "owner": 50,
+            "infrastructure": 35,
+            "metrics": 30,
         },
         "bottlenecks": [
             {
@@ -61,14 +61,14 @@ def clear_throttle_cache():
 
 
 def test_maturity_scores_validation_bounds():
-    valid = MaturityScoresSchema(clarity=0, efficiency=100, standardization=50, metrics=75, automation=20)
-    assert valid.efficiency == 100
+    valid = MaturityScoresSchema(design=0, performers=100, owner=50, infrastructure=75, metrics=20)
+    assert valid.performers == 100
 
     with pytest.raises(ValidationError):
-        MaturityScoresSchema(clarity=101, efficiency=50, standardization=50, metrics=50, automation=50)
+        MaturityScoresSchema(design=101, performers=50, owner=50, infrastructure=50, metrics=50)
 
     with pytest.raises(ValidationError):
-        MaturityScoresSchema(clarity=-1, efficiency=50, standardization=50, metrics=50, automation=50)
+        MaturityScoresSchema(design=-1, performers=50, owner=50, infrastructure=50, metrics=50)
 
 
 @pytest.mark.django_db
@@ -97,7 +97,7 @@ def test_analyze_persists_mermaid_telemetry_and_cost(settings):
     assert "```" not in version.mermaid_diagram
     assert version.mermaid_to_be_diagram.startswith("flowchart TD")
     assert "```" not in version.mermaid_to_be_diagram
-    assert version.maturity_scores["clarity"] == 60
+    assert version.maturity_scores["design"] == 60
     assert version.input_tokens == 1000
     assert version.output_tokens == 500
     assert version.latency_ms >= 1

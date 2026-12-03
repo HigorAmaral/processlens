@@ -10,13 +10,22 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: "ProcessLens — Inteligência de Processos",
+      title: "Fluxa — Inteligência de Processos",
+      htmlAttrs: { lang: "pt-BR" },
+      link: [
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+        },
+      ],
       meta: [
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         {
           name: "description",
           content:
-            "Diagnóstico inteligente de processos operacionais com Gemini AI, fluxogramas As-Is/To-Be, radar de maturidade e plano 5W2H.",
+            "Fluxa — Inteligência de Processos: diagnóstico operacional com IA, fluxogramas As-Is/To-Be, maturidade PEMM e plano 5W2H.",
         },
       ],
     },

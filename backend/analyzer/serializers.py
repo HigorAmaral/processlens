@@ -40,6 +40,18 @@ class BottleneckSerializer(serializers.ModelSerializer):
         )
 
 
+def normalize_maturity_scores(scores: dict | None) -> dict[str, int]:
+    """Normaliza chaves PEMM mantendo compatibilidade defensiva com registros legados."""
+    raw = scores or {}
+    return {
+        "design": int(raw.get("design", raw.get("standardization", 0)) or 0),
+        "performers": int(raw.get("performers", raw.get("clarity", 0)) or 0),
+        "owner": int(raw.get("owner", raw.get("efficiency", 0)) or 0),
+        "infrastructure": int(raw.get("infrastructure", raw.get("automation", 0)) or 0),
+        "metrics": int(raw.get("metrics", 0) or 0),
+    }
+
+
 class ActionItem5W2HSerializer(serializers.ModelSerializer):
     class Meta:
         model = ActionItem5W2H
@@ -54,6 +66,7 @@ class ActionItem5W2HSerializer(serializers.ModelSerializer):
             "how_much",
             "status",
             "priority",
+            "is_manually_edited",
         )
 
 
@@ -66,6 +79,7 @@ class ActionItemStatusUpdateSerializer(serializers.ModelSerializer):
 class AnalysisVersionSerializer(serializers.ModelSerializer):
     bottlenecks = BottleneckSerializer(many=True, read_only=True)
     action_items = ActionItem5W2HSerializer(many=True, read_only=True)
+    maturity_scores = serializers.SerializerMethodField()
 
     class Meta:
         model = AnalysisVersion
@@ -89,6 +103,9 @@ class AnalysisVersionSerializer(serializers.ModelSerializer):
             "action_items",
         )
 
+    def get_maturity_scores(self, obj) -> dict[str, int]:
+        return normalize_maturity_scores(obj.maturity_scores)
+
 
 class PublicAnalysisSerializer(serializers.ModelSerializer):
     """Serializer somente leitura para links públicos — sem dados do usuário ou raw_ai_payload."""
@@ -97,6 +114,7 @@ class PublicAnalysisSerializer(serializers.ModelSerializer):
     process_type = serializers.CharField(source="document.process_type", read_only=True)
     bottlenecks = BottleneckSerializer(many=True, read_only=True)
     action_items = ActionItem5W2HSerializer(many=True, read_only=True)
+    maturity_scores = serializers.SerializerMethodField()
 
     class Meta:
         model = AnalysisVersion
@@ -115,6 +133,9 @@ class PublicAnalysisSerializer(serializers.ModelSerializer):
             "action_items",
         )
 
+    def get_maturity_scores(self, obj) -> dict[str, int]:
+        return normalize_maturity_scores(obj.maturity_scores)
+
 
 class ProcessDocumentListSerializer(serializers.ModelSerializer):
     versions_count = serializers.IntegerField(source="versions.count", read_only=True)
@@ -127,6 +148,8 @@ class ProcessDocumentListSerializer(serializers.ModelSerializer):
             "title",
             "process_type",
             "source_filename",
+            "is_research_case",
+            "research_phase",
             "versions_count",
             "latest_risk_score",
             "created_at",
@@ -149,6 +172,8 @@ class ProcessDocumentDetailSerializer(serializers.ModelSerializer):
             "process_type",
             "raw_text",
             "source_filename",
+            "is_research_case",
+            "research_phase",
             "created_at",
             "updated_at",
             "versions",

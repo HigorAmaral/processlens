@@ -55,7 +55,7 @@ const severityChartData = computed(() => ({
         props.bottlenecksBySeverity?.MEDIA || 0,
         props.bottlenecksBySeverity?.BAIXA || 0,
       ],
-      backgroundColor: ["#dc2626", "#f97316", "#eab308", "#22c55e"],
+      backgroundColor: ["#DC2626", "#D97706", "#0284C7", "#059669"],
     },
   ],
 }));
@@ -66,7 +66,7 @@ const areasChartData = computed(() => ({
     {
       label: "Gargalos",
       data: (props.topAffectedAreas || []).map((a) => a.count),
-      backgroundColor: "#4f46e5",
+      backgroundColor: "#047857",
       borderRadius: 6,
     },
   ],

@@ -14,11 +14,11 @@ from pydantic import BaseModel, Field
 
 
 class MaturityScoresSchema(BaseModel):
-    clarity: int = Field(..., ge=0, le=100, description="Clareza de papéis e responsabilidades")
-    efficiency: int = Field(..., ge=0, le=100, description="Eficiência e fluidez do fluxo")
-    standardization: int = Field(..., ge=0, le=100, description="Padronização de etapas e regras")
-    metrics: int = Field(..., ge=0, le=100, description="Métricas, SLAs e controle")
-    automation: int = Field(..., ge=0, le=100, description="Potencial ou nível de automação")
+    design: int = Field(..., ge=0, le=100, description="Desenho (PEMM): propósito, contexto e documentação")
+    performers: int = Field(..., ge=0, le=100, description="Executores (PEMM): conhecimento, habilidades e comportamento")
+    owner: int = Field(..., ge=0, le=100, description="Proprietário (PEMM): identidade, atividades e autoridade")
+    infrastructure: int = Field(..., ge=0, le=100, description="Infraestrutura (PEMM): sistemas de informação e RH")
+    metrics: int = Field(..., ge=0, le=100, description="Métricas (PEMM): definição e uso de indicadores")
 
 
 class BottleneckSchema(BaseModel):
@@ -91,12 +91,12 @@ Regras obrigatórias para os campos:
      `classDef improved fill:#dcfce7,stroke:#16a34a,stroke-width:2px`
    - Aplique `class NO_X,NO_Y improved` nas etapas otimizadas.
    - Não inclua cercas de código markdown (```mermaid).
-5. `maturity_scores`: objeto com 5 notas inteiras de 0 a 100 coerentes com o diagnóstico:
-   - `clarity`: Clareza de Papéis
-   - `efficiency`: Eficiência de Fluxo
-   - `standardization`: Padronização
-   - `metrics`: Métricas e Controle
-   - `automation`: Potencial de Automação
+5. `maturity_scores`: objeto com os 5 facilitadores do modelo PEMM (Hammer, 2007), cada um com nota inteira de 0 a 100 coerente com o diagnóstico:
+   - `design`: Desenho (clareza de fluxo, entradas/saídas e documentação)
+   - `performers`: Executores (domínio técnico e clareza dos papéis)
+   - `owner`: Proprietário (governança e responsabilidade ponta a ponta)
+   - `infrastructure`: Infraestrutura (sistemas de informação e automação de apoio)
+   - `metrics`: Métricas (indicadores de desempenho, SLAs e controle)
 6. `bottlenecks`: lista detalhada dos gargalos com `severity` em {CRITICA, ALTA, MEDIA, BAIXA}.
 7. `action_items`: plano de ação 5W2H completo com `priority` em {ALTA, MEDIA, BAIXA}.
 """

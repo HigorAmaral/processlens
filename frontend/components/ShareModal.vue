@@ -27,8 +27,8 @@
             class="px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors"
             :class="
               isPublic
-                ? 'bg-red-50 text-red-700 border border-red-200 hover:bg-red-100'
-                : 'bg-brand-600 text-white hover:bg-brand-700'
+                ? 'bg-[#FEF2F2] text-[#DC2626] border border-red-200 hover:bg-red-100'
+                : 'bg-[#047857] text-white hover:bg-[#065F46]'
             "
           >
             {{ toggling ? "Atualizando..." : isPublic ? "Revogar Link" : "Ativar Link" }}

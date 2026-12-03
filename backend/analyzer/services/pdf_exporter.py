@@ -15,12 +15,23 @@ from reportlab.platypus import (
 from analyzer.models import AnalysisVersion
 
 MATURITY_LABELS = {
-    "clarity": "Clareza de Papéis",
-    "efficiency": "Eficiência de Fluxo",
-    "standardization": "Padronização",
-    "metrics": "Métricas e Controle",
-    "automation": "Potencial de Automação",
+    "design": "Desenho (PEMM)",
+    "performers": "Executores (PEMM)",
+    "owner": "Proprietário (PEMM)",
+    "infrastructure": "Infraestrutura (PEMM)",
+    "metrics": "Métricas (PEMM)",
 }
+
+
+def _normalize_maturity(scores: dict | None) -> dict[str, int]:
+    raw = scores or {}
+    return {
+        "design": int(raw.get("design", raw.get("standardization", 0)) or 0),
+        "performers": int(raw.get("performers", raw.get("clarity", 0)) or 0),
+        "owner": int(raw.get("owner", raw.get("efficiency", 0)) or 0),
+        "infrastructure": int(raw.get("infrastructure", raw.get("automation", 0)) or 0),
+        "metrics": int(raw.get("metrics", 0) or 0),
+    }
 
 SEVERITY_ORDER = {"CRITICA": 0, "ALTA": 1, "MEDIA": 2, "BAIXA": 3}
 
@@ -35,7 +46,7 @@ def build_analysis_pdf(analysis: AnalysisVersion) -> bytes:
         leftMargin=1.5 * cm,
         topMargin=1.5 * cm,
         bottomMargin=1.5 * cm,
-        title=f"ProcessLens - {analysis.document.title} v{analysis.version_number}",
+        title=f"Fluxa - {analysis.document.title} v{analysis.version_number}",
     )
 
     styles = getSampleStyleSheet()
@@ -79,7 +90,7 @@ def build_analysis_pdf(analysis: AnalysisVersion) -> bytes:
     elements = []
 
     # Cabeçalho Executivo
-    elements.append(Paragraph(f"ProcessLens — Relatório Executivo", title_style))
+    elements.append(Paragraph("Fluxa — Inteligência de Processos | Relatório Executivo", title_style))
     created_str = analysis.created_at.strftime("%d/%m/%Y %H:%M")
     elements.append(
         Paragraph(
@@ -124,10 +135,10 @@ def build_analysis_pdf(analysis: AnalysisVersion) -> bytes:
     elements.append(Paragraph("Resumo Executivo", section_style))
     elements.append(Paragraph(analysis.summary.replace("\n", "<br/>"), body_style))
 
-    # Tabela de Maturidade
-    elements.append(Paragraph("Diagnóstico de Maturidade (0–100)", section_style))
-    maturity_rows = [["Dimensão", "Nota"]]
-    scores = analysis.maturity_scores or {}
+    # Tabela de Maturidade PEMM
+    elements.append(Paragraph("Diagnóstico de Maturidade PEMM (0–100)", section_style))
+    maturity_rows = [["Facilitador PEMM", "Nota"]]
+    scores = _normalize_maturity(analysis.maturity_scores)
     for key, label in MATURITY_LABELS.items():
         maturity_rows.append([label, f"{scores.get(key, 0)} / 100"])
 
@@ -135,12 +146,12 @@ def build_analysis_pdf(analysis: AnalysisVersion) -> bytes:
     maturity_table.setStyle(
         TableStyle(
             [
-                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1e293b")),
+                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#047857")),
                 ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
                 ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
                 ("FONTSIZE", (0, 0), (-1, -1), 9),
                 ("ALIGN", (1, 0), (1, -1), "CENTER"),
-                ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f1f5f9")]),
+                ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#ECFDF5")]),
                 ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#cbd5e1")),
                 ("TOPPADDING", (0, 0), (-1, -1), 5),
                 ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
@@ -211,12 +222,12 @@ def build_analysis_pdf(analysis: AnalysisVersion) -> bytes:
         a_table.setStyle(
             TableStyle(
                 [
-                    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0f766e")),
+                    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#047857")),
                     ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
                     ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
                     ("FONTSIZE", (0, 0), (-1, 0), 8),
                     ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                    ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f0fdfa")]),
+                    ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#ECFDF5")]),
                     ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#cbd5e1")),
                     ("TOPPADDING", (0, 0), (-1, -1), 5),
                     ("BOTTOMPADDING", (0, 0), (-1, -1), 5),

@@ -112,13 +112,13 @@ SIMPLE_JWT = {
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "ProcessLens API",
+    "TITLE": "Fluxa API",
     "DESCRIPTION": (
-        "API de inteligência e diagnóstico de processos operacionais com Gemini AI, "
-        "fluxogramas As-Is/To-Be em Mermaid, radar de maturidade, exportação PDF, "
-        "compartilhamento público e observabilidade."
+        "API de inteligência e diagnóstico de processos operacionais da plataforma Fluxa "
+        "com Gemini AI, fluxogramas As-Is/To-Be em Mermaid, matriz de maturidade PEMM, "
+        "exportação PDF, compartilhamento público, pesquisa acadêmica e observabilidade."
     ),
-    "VERSION": "3.0.0",
+    "VERSION": "3.1.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "COMPONENT_SPLIT_REQUEST": True,
 }
